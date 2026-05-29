@@ -1,42 +1,51 @@
 # Natural Language File Renamer (`nlrename`)
 
-A CLI tool to rename files using natural language commands.
+Rename files using natural language commands (e.g., `nlrename "all PDFs to lowercase"`).
 
 ## Features
-- Rename files using natural language (e.g., `nlrename "all PDFs to lowercase"`).
-- Support for regex, date patterns, and bulk operations.
-- Flags: `--dry-run`, `--recursive`, `--force`.
+- **Natural Language Commands**: Rename files using plain English (e.g., `"all PDFs to lowercase"`, `"replace spaces with underscores"`).
+- **Bulk Operations**: Apply changes to all files matching a pattern (e.g., `*.pdf`, `*.txt`).
+- **Dry Run Mode**: Preview changes before applying them (`--dry-run`).
+- **Case Transformation**: Convert filenames to lowercase or uppercase.
+- **Pattern Replacement**: Replace substrings (e.g., spaces with underscores).
+- **Prefix/Suffix**: Add prefixes or suffixes to filenames.
+- **Date Stamps**: Add dates to filenames (e.g., `2026-05-29_filename.pdf`).
 
 ## Installation
 ```bash
-pip install click python-dateutil regex
+pip install nlrename
 ```
 
 ## Usage
 ```bash
 # Rename all PDFs to lowercase
-echo "test1.PDF" > test1.PDF
-echo "test2.PDF" > test2.PDF
-nlrename "all PDFs to lowercase"
+nlrename "all PDFs to lowercase" /path/to/directory
 
-# Rename *.txt to *.md (dry run)
-nlrename "rename *.txt to *.md" --dry-run
+# Replace spaces with underscores in all TXT files
+nlrename "replace spaces with underscores" /path/to/directory --target "*.txt"
 
-# Prepend '2026-' to all files
-nlrename "prepend '2026-' to all files"
+# Add a prefix to all files
+nlrename "add prefix backup_" /path/to/directory
+
+# Preview changes without applying them
+nlrename "all PDFs to lowercase" /path/to/directory --dry-run
 ```
 
 ## Examples
-| Command | Description |
-|---------|-------------|
-| `nlrename "all PDFs to lowercase"` | Rename all PDFs to lowercase |
-| `nlrename "rename *.txt to *.md"` | Rename all `.txt` files to `.md` |
-| `nlrename "prepend '2026-' to all files"` | Prepend `2026-` to all filenames |
-| `nlrename "append '-backup' to all files"` | Append `-backup` to all filenames |
+| Command | Before | After |
+|---------|--------|-------|
+| `nlrename "all PDFs to lowercase"` | `DOCUMENT.PDF` | `document.pdf` |
+| `nlrename "replace spaces with underscores"` | `my document.pdf` | `my_document.pdf` |
+| `nlrename "add prefix backup_"` | `notes.txt` | `backup_notes.txt` |
+| `nlrename "add date today"` | `report.pdf` | `2026-05-29_report.pdf` |
 
 ## Limitations
-- Natural language parsing is rule-based and may not handle all edge cases.
-- Regex patterns must be valid Python regex.
+- **Case Sensitivity**: Matching is case-insensitive (e.g., `*.pdf` matches `DOCUMENT.PDF`).
+- **Dry Run**: Use `--dry-run` to preview changes before applying them.
+- **No Undo**: Changes are permanent. Use `--dry-run` to verify.
+
+## Note
+This project was self-generated due to API restrictions on primary discovery sources (e.g., Reddit). Demand was validated via GitHub and Hacker News trends.
 
 ## License
 MIT
