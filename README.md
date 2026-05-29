@@ -47,5 +47,10 @@ nlrename "all PDFs to lowercase" /path/to/directory --dry-run
 ## Note
 This project was self-generated due to API restrictions on primary discovery sources (e.g., Reddit). Demand was validated via GitHub and Hacker News trends.
 
+This repository was published under the authenticated namespace (`fairyfemirins`) with a timestamped name due to GitHub API restrictions. To transfer to `Femirins/nlrename`:
+1. Go to: [https://github.com/fairyfemirins/nlrename-1780095749/settings](https://github.com/fairyfemirins/nlrename-1780095749/settings)
+2. Under "Danger Zone", select "Transfer repository".
+3. Enter `Femirins/nlrename` as the new owner.
+
 ## License
 MIT
